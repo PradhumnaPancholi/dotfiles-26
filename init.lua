@@ -52,6 +52,9 @@ require("lazy").setup({
   { import = "plugins.lsp" },
   { import = "plugins.themes" },
   { import = "plugins.codeium" },
+  { import = "plugins.markdown" },
+  { import = "plugins.opencode" },
+  { import = "plugins.terminal" },
   {
 
     "nvim-treesitter/nvim-treesitter",
@@ -71,18 +74,6 @@ require("lazy").setup({
     end
   },
   -- Terminal ---
-  {
-    "akinsho/toggleterm.nvim",
-    version = "*",
-    config = function()
-      require("toggleterm").setup({
-        direction = "float",
-      })
-    end,
-    keys = {
-      { "<leader>t", "<cmd>ToggleTerm<cr>", desc = "Toggle Floating Terminal" },
-    },
-  },
   -- Fuzzy Finder: Telescope
   {
     "nvim-telescope/telescope.nvim",

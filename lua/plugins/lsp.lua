@@ -17,6 +17,8 @@ return {
         "lua-language-server",
         -- HTML
         "html-lsp",
+        -- spell
+        "ltex-ls",
       },
     },
   },
@@ -49,6 +51,13 @@ return {
         },
         gopls = {},
         html = {},
+        ltex = {
+          settings = {
+            ltex = {
+              language = "en-GB"
+            },
+          }
+        },
       }
 
       for server_name, server_config in pairs(servers) do
