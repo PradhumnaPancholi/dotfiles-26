@@ -7,6 +7,20 @@ return {
   config = function()
     require("opencode").setup({
       default_global_keymaps = false,
+      show_diff = true,
+      ask_before_overwrite = true,
+      ask_permissions = true,
+      diff = {
+        style = "split",
+        context_lines = 3, -- Number of context lines to show
+        highlight = true
+      },
+      provider = {
+        type = "openai",
+        api_key = "sk_key",
+        api_base = "http://localhost:11434/v1",
+        model = "mistral:7b",
+      },
       keymap = {
         editor = {
           ['<leader>0'] = { 'toggle', desc = 'Toggle Opencode' },

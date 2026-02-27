@@ -5,7 +5,7 @@ vim.g.mapleader = " "
 vim.opt.termguicolors = true
 -- Display line and relative numbers
 vim.opt.number = true
-vim.opt.relativenumber = true
+vim.opt.relativenumber = false
 
 -- Configure tabs and indentation
 vim.opt.tabstop = 2
@@ -55,6 +55,8 @@ require("lazy").setup({
   { import = "plugins.markdown" },
   { import = "plugins.opencode" },
   { import = "plugins.terminal" },
+  { import = "plugins.telescope" },
+  { import = "plugins.conform" },
   {
 
     "nvim-treesitter/nvim-treesitter",
@@ -74,18 +76,6 @@ require("lazy").setup({
     end
   },
   -- Terminal ---
-  -- Fuzzy Finder: Telescope
-  {
-    "nvim-telescope/telescope.nvim",
-    tag = "0.1.8", -- Use the latest release tag for stability
-    dependencies = { "nvim-lua/plenary.nvim" },
-    keys = {
-      { "<leader>f", "<cmd>Telescope find_files<cr>", desc = "Find Files" },
-      -- { "<leader>fg", "<cmd>Telescope live_grep<cr>", desc = "Live Grep" },
-      --{ "<leader>fb", "<cmd>Telescope buffers<cr>", desc = "Find Buffers" },
-      --{ "<leader>fh", "<cmd>Telescope help_tags<cr>", desc = "Help Tags" },
-    },
-  },
   -- Auto closing pairs
   {
     "windwp/nvim-autopairs",
@@ -97,35 +87,6 @@ require("lazy").setup({
     },
     config = function(_, opts)
       require("nvim-autopairs").setup(opts)
-    end
-  },
-  {
-    "stevearc/conform.nvim",
-    event = "BufWritePre", -- Load just before save
-    opts = {
-      format_on_save = {
-        timeout_ms = 500,
-        lsp_fallback = true,
-      },
-      formatters_by_ft = {
-        javascript = { "prettier" },
-        typescript = { "prettier" },
-        javascriptreact = { "prettier" },
-        typescriptreact = { "prettier" },
-        css = { "prettier" },
-        html = { "prettier" },
-        json = { "prettier" },
-        yaml = { "prettier" },
-        markdown = { "prettier" },
-        graphql = { "prettier" },
-        lua = { "stylua" },
-        python = { "black" },
-        go = { "goimports", "gofmt" },
-        solidity = { "prettier" },
-      },
-    },
-    config = function(_, opts)
-      require("conform").setup(opts)
     end
   },
 })
